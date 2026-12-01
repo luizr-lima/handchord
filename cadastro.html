@@ -7,7 +7,6 @@
   <title>Cadastro — HandChord</title>
   <meta name="description" content="Crie sua conta gratuita no HandChord e comece a compor com as mãos.">
 
-  <!-- Ícone da aba: SVG nos navegadores modernos, PNG nos antigos e no iPhone/iPad -->
   <link rel="icon" type="image/svg+xml" href="icones/icone.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="icones/png/favicon-32.png">
   <link rel="apple-touch-icon" href="icones/png/apple-touch-icon.png">
@@ -18,7 +17,9 @@
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/cadastro.css">
+  <script src="js/preferencias.js"></script>
   <script src="js/menu.js" defer></script>
+  <script src="js/storage.js" defer></script>
   <script src="js/cadastro.js" defer></script>
 </head>
 <body>
@@ -37,7 +38,7 @@
         </picture>
       </a>
 
-      <!-- Menu do celular: o checkbox é focável pelo teclado e funciona sem JavaScript -->
+      <!-- Menu do celular -->
       <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu de navegação" aria-controls="menu-principal">
       <label for="nav-toggle" class="nav-backdrop" aria-hidden="true"></label>
       <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
@@ -48,6 +49,7 @@
         <ul>
           <li><a href="index.html">Início</a></li>
           <li><a href="como-funciona.html">Como funciona</a></li>
+          <li><a href="admin.html">Admin</a></li>
           <li><a href="login.html" class="btn btn-primary btn-sm">Entrar</a></li>
         </ul>
       </nav>
@@ -66,31 +68,30 @@
         <h1 id="cadastro-titulo" class="center">Crie sua conta aqui</h1>
         <p class="center">Leva menos de um minuto para começar a compor.</p>
 
-        <!-- action="login.html": mesmo sem JavaScript o envio leva para o login. Com JavaScript, js/cadastro.js confere as senhas antes. -->
         <form class="auth-form" id="form-cadastro" action="login.html">
           <p class="form-note">Todos os campos são obrigatórios.</p>
+          <p id="cad-erro" class="form-alerta" role="alert" hidden></p>
 
-          <div class="form-grid">
             <div class="form-group">
               <label for="cad-nome">Nome completo</label>
               <input type="text" id="cad-nome" name="nome" autocomplete="name" required placeholder="Seu nome completo">
             </div>
+
             <div class="form-group">
               <label for="cad-usuario">Nome de usuário</label>
-              <input type="text" id="cad-usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="Ex.: joao123">
+              <input type="text" id="cad-usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="20" pattern="[A-Za-z0-9._\-]+" aria-describedby="cad-usuario-ajuda" placeholder="Ex.: joao123">
+              <small id="cad-usuario-ajuda" class="form-hint">3 a 20 letras, números, ponto, hífen ou sublinhado.</small>
             </div>
-          </div>
 
           <div class="form-group">
             <label for="cad-email">E-mail</label>
             <input type="email" id="cad-email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="seu@email.com">
           </div>
 
-          <!-- Os campos de senha ficam sem o atributo name de propósito: assim a senha nunca vai para a barra de endereço no envio sem JavaScript -->
           <div class="form-grid">
             <div class="form-group">
               <label for="cad-senha">Senha</label>
-              <input type="password" id="cad-senha" autocomplete="new-password" required minlength="8" aria-describedby="cad-senha-ajuda" placeholder="Mínimo 8 caracteres">
+              <input type="password" id="cad-senha" autocomplete="new-password" required minlength="8" aria-describedby="cad-senha-ajuda" placeholder="Digite sua senha">
               <small id="cad-senha-ajuda" class="form-hint">Use pelo menos 8 caracteres.</small>
             </div>
             <div class="form-group">
@@ -110,6 +111,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-copy">© 2026 HandChord — S.D.G.</p>
+      <nav aria-label="Links do rodapé">
+        <ul>
+          <li><a href="https://github.com/luizr-lima/handchord" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (abre em nova aba)</span></a></li>
+        </ul>
+      </nav>
     </div>
   </footer>
 </body>

@@ -7,7 +7,6 @@
   <title>HandChord — transforme gestos em música</title>
   <meta name="description" content="HandChord reconhece gestos das mãos pela câmera e transforma cada gesto em um acorde musical, direto do navegador.">
 
-  <!-- Ícone da aba: SVG nos navegadores modernos, PNG nos antigos e no iPhone/iPad -->
   <link rel="icon" type="image/svg+xml" href="icones/icone.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="icones/png/favicon-32.png">
   <link rel="apple-touch-icon" href="icones/png/apple-touch-icon.png">
@@ -18,6 +17,7 @@
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/home.css">
+  <script src="js/preferencias.js"></script>
   <script src="js/menu.js" defer></script>
 </head>
 <body>
@@ -36,7 +36,7 @@
         </picture>
       </a>
 
-      <!-- Menu do celular: o checkbox é focável pelo teclado e funciona sem JavaScript -->
+      <!-- Menu do celular -->
       <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu de navegação" aria-controls="menu-principal">
       <label for="nav-toggle" class="nav-backdrop" aria-hidden="true"></label>
       <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
@@ -47,6 +47,7 @@
         <ul>
           <li><a href="index.html" aria-current="page">Início</a></li>
           <li><a href="como-funciona.html">Como funciona</a></li>
+          <li><a href="admin.html">Admin</a></li>
           <li><a href="login.html" class="btn btn-primary btn-sm">Entrar</a></li>
         </ul>
       </nav>
@@ -127,7 +128,7 @@
       <p class="footer-copy">© 2026 HandChord — S.D.G.</p>
       <nav aria-label="Links do rodapé">
         <ul>
-          <li><a href="https://github.com/luizr-lima" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://github.com/luizr-lima/handchord" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (abre em nova aba)</span></a></li>
         </ul>
       </nav>
     </div>

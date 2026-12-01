@@ -1,7 +1,3 @@
-/* =====================================================
-   HandChord — Como funciona (como-funciona.html)
-   ===================================================== */
-
 .page-hero {
   max-width: 46rem;
   margin: 0 auto;
@@ -15,7 +11,6 @@
   margin-right: auto;
 }
 
-/* O hero já tem respiro embaixo; evita somar dois paddings entre o título e os cartões */
 .page-hero + .section { padding-top: 0; }
 
 @media (min-width: 861px) {

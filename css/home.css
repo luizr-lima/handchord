@@ -1,10 +1,4 @@
-/* =====================================================
-   HandChord — Home (index.html)
-   Abertura (título, chamada e um botão) seguida de uma
-   seção com os três destaques do produto.
-   ===================================================== */
-
-/* --- Abertura --- */
+/* --- Inicio --- */
 .home-hero {
   position: relative;
   overflow: hidden;
@@ -23,7 +17,6 @@
     radial-gradient(circle at 80% 75%, rgba(34, 211, 238, 0.12), transparent 45%);
 }
 
-/* Reinicia fonte e margens: o wrapper pode ser <div> ou um título sem mudar o visual */
 .home-hero-inner {
   position: relative;
   z-index: 1;
@@ -35,7 +28,6 @@
   line-height: 1.65;
 }
 
-/* --- Título com o gradiente da marca --- */
 .home-title {
   max-width: none;
   margin: 0 0 var(--space-3);
@@ -67,7 +59,6 @@
   font-size: 1.05rem;
 }
 
-/* Único botão da Home */
 .home-actions {
   display: flex;
   flex-direction: column;
@@ -82,7 +73,7 @@
   font-size: 1.05rem;
 }
 
-/* --- Entrada suave do conteúdo --- */
+
 .home-title,
 .home-tagline,
 .home-actions { animation: home-rise 0.7s ease both; }
@@ -96,7 +87,7 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* --- Destaques: 1 coluna no celular e no tablet, 3 no computador --- */
+/* --- Destaques--- */
 .home-features .section-head p {
   margin-left: auto;
   margin-right: auto;
@@ -149,15 +140,5 @@
   .home-features-grid {
     grid-template-columns: repeat(3, 1fr);
     max-width: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-title,
-  .home-tagline,
-  .home-actions {
-    animation: none;
-    opacity: 1;
-    transform: none;
   }
 }

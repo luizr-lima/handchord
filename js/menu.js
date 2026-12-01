@@ -18,7 +18,7 @@
   if (!botao) { return; }
 
   var raiz = document.documentElement;
-  var atras = document.querySelectorAll('main, .site-footer');
+  var atras = document.querySelectorAll('main, .site-footer, .settings');
 
   function atualizar() {
     var aberto = botao.checked;

@@ -7,7 +7,6 @@
   <title>Login — HandChord</title>
   <meta name="description" content="Acesse sua conta HandChord e continue suas performances.">
 
-  <!-- Ícone da aba: SVG nos navegadores modernos, PNG nos antigos e no iPhone/iPad -->
   <link rel="icon" type="image/svg+xml" href="icones/icone.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="icones/png/favicon-32.png">
   <link rel="apple-touch-icon" href="icones/png/apple-touch-icon.png">
@@ -18,7 +17,10 @@
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/login.css">
+  <script src="js/preferencias.js"></script>
   <script src="js/menu.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/login.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -36,7 +38,7 @@
         </picture>
       </a>
 
-      <!-- Menu do celular: o checkbox é focável pelo teclado e funciona sem JavaScript -->
+      <!-- Menu do celular -->
       <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu de navegação" aria-controls="menu-principal">
       <label for="nav-toggle" class="nav-backdrop" aria-hidden="true"></label>
       <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
@@ -47,6 +49,7 @@
         <ul>
           <li><a href="index.html">Início</a></li>
           <li><a href="como-funciona.html">Como funciona</a></li>
+          <li><a href="admin.html">Admin</a></li>
           <li><a href="cadastro.html" class="btn btn-primary btn-sm">Cadastre-se</a></li>
         </ul>
       </nav>
@@ -65,7 +68,10 @@
         <h1 id="login-titulo" class="center">Entrar no HandChord</h1>
         <p class="center">Acesse sua área pessoal e continue suas performances.</p>
 
-        <form class="auth-form" id="form-login">
+        <form class="auth-form" id="form-login" action="area-usuario.html">
+          <p id="login-aviso" class="form-alerta sucesso" role="status" hidden>Conta criada com sucesso! Entre com seus dados.</p>
+          <p id="login-erro" class="form-alerta" role="alert" hidden></p>
+
           <div class="form-group">
             <label for="login-id">Usuário ou e-mail</label>
             <input type="text" id="login-id" name="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="seu@email.com">
@@ -73,7 +79,6 @@
 
           <div class="form-group">
             <label for="login-senha">Senha</label>
-            <!-- Sem o atributo name de propósito: assim a senha não aparece na barra de endereço enquanto o login não é tratado por JavaScript (etapa 5) -->
             <input type="password" id="login-senha" autocomplete="current-password" required placeholder="Sua senha">
           </div>
 
@@ -93,6 +98,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-copy">© 2026 HandChord — S.D.G.</p>
+      <nav aria-label="Links do rodapé">
+        <ul>
+        <li><a href="https://github.com/luizr-lima/handchord" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (abre em nova aba)</span></a></li>
+        </ul>
+      </nav>
     </div>
   </footer>
 </body>

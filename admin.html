@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0D17">
+  <title>Admin — HandChord</title>
+  <meta name="description" content="Área de administração do HandChord: cadastre usuários, pesquise na lista e exclua um ou todos os usuários.">
+
+  <link rel="icon" type="image/svg+xml" href="icones/icone.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icones/png/favicon-32.png">
+  <link rel="apple-touch-icon" href="icones/png/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/preferencias.js"></script>
+  <script src="js/menu.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <picture>
+          <source type="image/svg+xml" srcset="icones/icone.svg">
+          <img class="logo-icon" src="icones/png/icone.png" alt="" width="48" height="40">
+        </picture>
+        <picture>
+          <source type="image/svg+xml" srcset="icones/nome.svg">
+          <img class="logo-name" src="icones/png/nome.png" alt="HandChord, página inicial" width="126" height="24">
+        </picture>
+      </a>
+
+      <!-- Menu do celular -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu de navegação" aria-controls="menu-principal">
+      <label for="nav-toggle" class="nav-backdrop" aria-hidden="true"></label>
+      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="como-funciona.html">Como funciona</a></li>
+          <li><a href="admin.html" aria-current="page">Admin</a></li>
+          <li><a href="login.html" class="btn btn-primary btn-sm">Entrar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1" class="admin-main">
+    <section class="admin-hero" aria-labelledby="admin-titulo">
+      <div class="container">
+        <h1 id="admin-titulo">Administração de usuários</h1>
+        <p class="lead">Cadastre usuários, pesquise na lista e exclua um ou todos. Os dados ficam salvos neste navegador.</p>
+      </div>
+    </section>
+
+    <div class="container admin-coluna">
+
+      <!-- Formulário de cadastro -->
+      <section class="card" aria-labelledby="admin-cadastro-titulo">
+        <h2 id="admin-cadastro-titulo">Cadastrar usuário</h2>
+
+        <form id="form-admin" class="admin-form" novalidate>
+          <div class="form-group">
+            <label for="admin-nome">Nome do usuário</label>
+            <input type="text" id="admin-nome" name="nome" autocomplete="off" maxlength="80" required placeholder="Ex.: Maria Silva">
+          </div>
+
+          <div class="form-group">
+            <label for="admin-email">E-mail</label>
+            <input type="email" id="admin-email" name="email" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" required placeholder="maria@exemplo.com">
+          </div>
+
+          <p id="admin-erro" class="form-alerta" role="alert" hidden></p>
+          <p id="admin-sucesso" class="form-alerta sucesso" role="status" hidden></p>
+
+          <div class="admin-acoes">
+            <button type="submit" class="btn btn-primary">Cadastrar</button>
+            <button type="button" class="btn btn-outline" id="admin-limpar">Limpar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Lista, logo abaixo do formulário -->
+      <section class="card accent-cyan" aria-labelledby="admin-lista-titulo">
+        <header class="admin-lista-topo">
+          <h2 id="admin-lista-titulo" tabindex="-1">Usuários cadastrados</h2>
+          <span class="admin-contagem" id="admin-contagem" aria-hidden="true">0</span>
+        </header>
+
+        <form id="form-busca" class="admin-busca" role="search" aria-label="Pesquisar na lista de usuários">
+          <div class="form-group">
+            <label for="busca-campo">Pesquisar por</label>
+            <select id="busca-campo" name="campo">
+              <option value="nome">Nome</option>
+              <option value="email">E-mail</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="busca-termo">Texto da pesquisa</label>
+            <input type="search" id="busca-termo" name="termo" autocomplete="off" placeholder="Digite para filtrar a lista">
+          </div>
+
+          <button type="button" class="btn btn-outline btn-sm" id="busca-limpar">Limpar pesquisa</button>
+        </form>
+
+        <p id="admin-resumo" class="admin-resumo" role="status"></p>
+
+        <ul id="admin-lista" class="admin-lista" hidden></ul>
+
+        <p id="admin-vazio" class="admin-vazio">Nenhum usuário cadastrado ainda. Use o formulário acima para começar.</p>
+
+        <div class="admin-rodape-lista">
+          <button type="button" class="btn btn-danger btn-sm" id="admin-excluir-todos" disabled>Excluir todos</button>
+        </div>
+
+        <p id="admin-status" class="sr-only" role="status"></p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Pop-up -->
+  <dialog id="dialogo-excluir-todos" class="dialogo" aria-labelledby="excluir-todos-titulo">
+    <div class="dialogo-caixa">
+      <header class="dialogo-topo">
+        <h2 id="excluir-todos-titulo">Excluir todos os usuários?</h2>
+        <button type="button" class="dialogo-fechar" data-fechar aria-label="Fechar"><span aria-hidden="true">×</span></button>
+      </header>
+
+      <div class="dialogo-corpo">
+        <p>Isso remove todos os usuários da lista e do Local Storage. Não dá para desfazer.</p>
+      </div>
+
+      <footer class="dialogo-rodape">
+        <button type="button" class="btn btn-outline btn-sm" data-fechar>Cancelar</button>
+        <button type="button" class="btn btn-danger btn-sm" id="confirmar-excluir-todos">Excluir todos</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 HandChord — S.D.G.</p>
+      <nav aria-label="Links do rodapé">
+        <ul>
+          <li><a href="https://github.com/luizr-lima/handchord" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (abre em nova aba)</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

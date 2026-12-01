@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0D17">
+  <title>Minha área — HandChord</title>
+  <meta name="description" content="Sua área no HandChord: veja seu perfil, grave uma nova performance e gerencie as performances salvas.">
+
+  <link rel="icon" type="image/svg+xml" href="icones/icone.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icones/png/favicon-32.png">
+  <link rel="apple-touch-icon" href="icones/png/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/area-usuario.css">
+  <script src="js/preferencias.js"></script>
+  <script src="js/menu.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/configuracoes.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/midi.js" defer></script>
+  <script src="js/gravacao.js" defer></script>
+  <script src="js/area-usuario.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <picture>
+          <source type="image/svg+xml" srcset="icones/icone.svg">
+          <img class="logo-icon" src="icones/png/icone.png" alt="" width="48" height="40">
+        </picture>
+        <picture>
+          <source type="image/svg+xml" srcset="icones/nome.svg">
+          <img class="logo-name" src="icones/png/nome.png" alt="HandChord, página inicial" width="126" height="24">
+        </picture>
+      </a>
+
+      <!-- Menu do celular -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu de navegação" aria-controls="menu-principal">
+      <label for="nav-toggle" class="nav-backdrop" aria-hidden="true"></label>
+      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="como-funciona.html">Como funciona</a></li>
+          <li><a href="area-usuario.html" aria-current="page">Minha área</a></li>
+          <li><a href="admin.html">Admin</a></li>
+          <li><a href="index.html" class="btn btn-primary btn-sm" data-sair>Sair</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1" class="area-main">
+    <section class="area-hero" aria-labelledby="area-titulo">
+      <div class="container">
+        <h1 id="area-titulo" class="area-title">Olá, <span id="nome-usuario" class="area-nome">visitante</span>!</h1>
+        <p class="area-subtitle">O que você quer fazer hoje?</p>
+
+        <p id="aviso-sessao" class="area-aviso" role="status" hidden>Você ainda não entrou na sua conta. <a href="login.html">Entrar agora</a></p>
+        <p id="aviso-demo" class="area-aviso" role="status" hidden>Modo demonstração: você está vendo dados de exemplo, que não são salvos.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="area-grid">
+
+        <article class="card area-card area-perfil" aria-labelledby="perfil-titulo">
+          <header class="area-card-head">
+            <picture>
+              <source type="image/svg+xml" srcset="assets/icons/usuario.svg">
+              <img class="area-icone" src="assets/icons/usuario.png" alt="" width="28" height="28">
+            </picture>
+            <h2 id="perfil-titulo">Perfil</h2>
+          </header>
+
+          <div class="perfil-topo">
+            <span id="perfil-avatar" class="perfil-avatar" aria-hidden="true">?</span>
+            <dl class="perfil-dados">
+              <div>
+                <dt>Usuário</dt>
+                <dd id="perfil-usuario">—</dd>
+              </div>
+            </dl>
+          </div>
+
+          <dl class="perfil-dados">
+            <div>
+              <dt>Nome</dt>
+              <dd id="perfil-nome">—</dd>
+            </div>
+            <div>
+              <dt>E-mail</dt>
+              <dd id="perfil-email">—</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="card area-card area-gravar accent-coral" aria-labelledby="gravar-titulo">
+          <header class="area-card-head">
+            <picture>
+              <source type="image/svg+xml" srcset="assets/icons/gravar.svg">
+              <img class="area-icone" src="assets/icons/gravar.png" alt="" width="28" height="28">
+            </picture>
+            <h2 id="gravar-titulo">Gravar</h2>
+          </header>
+
+          <picture>
+            <source type="image/svg+xml" srcset="assets/images/gravacao.svg">
+            <img class="area-ilustra" src="assets/images/gravacao.png" alt="Gravação de áudio em andamento, com forma de onda e botão de gravar" width="320" height="180" loading="lazy">
+          </picture>
+
+          <p>Ative a câmera, faça seus gestos e grave uma nova performance.</p>
+          <a href="performance.html" class="btn btn-primary btn-block">Nova performance</a>
+        </article>
+
+        <article class="card area-card area-performances accent-cyan" aria-labelledby="perf-titulo">
+          <header class="area-card-head">
+            <picture>
+              <source type="image/svg+xml" srcset="assets/icons/acorde.svg">
+              <img class="area-icone" src="assets/icons/acorde.png" alt="" width="28" height="28">
+            </picture>
+            <h2 id="perf-titulo" tabindex="-1">Performances salvas</h2>
+            <span class="perf-contagem" id="perf-contagem" aria-hidden="true">0</span>
+          </header>
+
+          <p class="perf-ajuda">Reproduza, baixe o MIDI, renomeie ou exclua as gravações que você já salvou.</p>
+
+          <ul class="perf-lista" id="perf-lista" hidden></ul>
+
+          <div class="perf-vazio" id="perf-vazio">
+            <picture>
+              <source type="image/svg+xml" srcset="assets/images/acorde-teclas.svg">
+              <img class="perf-vazio-img" src="assets/images/acorde-teclas.png" alt="Teclas de piano com três notas de um acorde acesas" width="320" height="180" loading="lazy">
+            </picture>
+            <p>Você ainda não salvou nenhuma performance.</p>
+            <a href="performance.html" class="btn btn-outline btn-sm">Gravar a primeira</a>
+          </div>
+
+          <p id="perf-status" class="sr-only" role="status"></p>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Engrenagem fixa no canto inferior direito -->
+  <aside class="settings" aria-label="Configurações">
+    <details id="configuracoes">
+      <summary class="settings-toggle">
+        <picture>
+          <source type="image/svg+xml" srcset="assets/icons/engrenagem.svg">
+          <img class="settings-icone" src="assets/icons/engrenagem.png" alt="" width="28" height="28">
+        </picture>
+        <span class="sr-only">Configurações</span>
+      </summary>
+      <div class="settings-panel">
+        <p class="settings-email" id="settings-email">Visitante</p>
+        <ul>
+          <li><a href="como-funciona.html" class="settings-item">Receber ajuda</a></li>
+          <li><button type="button" class="settings-item" data-abrir="dialogo-idioma">Idioma</button></li>
+          <li><button type="button" class="settings-item" data-abrir="dialogo-config">Configurações</button></li>
+        </ul>
+      </div>
+    </details>
+  </aside>
+
+  <!-- Pop-up de Idioma -->
+  <dialog id="dialogo-idioma" class="dialogo" aria-labelledby="idioma-titulo">
+    <div class="dialogo-caixa">
+      <header class="dialogo-topo">
+        <h2 id="idioma-titulo">Idioma</h2>
+        <button type="button" class="dialogo-fechar" data-fechar aria-label="Fechar"><span aria-hidden="true">×</span></button>
+      </header>
+
+      <div class="dialogo-corpo">
+        <fieldset class="opcoes">
+          <legend class="sr-only">Idioma do HandChord</legend>
+          <label class="opcao">
+            <input type="radio" name="idioma" value="pt-BR" checked>
+            <span class="opcao-texto">Português (Brasil)</span>
+          </label>
+          <label class="opcao">
+            <input type="radio" name="idioma" value="en" disabled>
+            <span class="opcao-texto">English <small>em breve</small></span>
+          </label>
+          <label class="opcao">
+            <input type="radio" name="idioma" value="es" disabled>
+            <span class="opcao-texto">Español <small>em breve</small></span>
+          </label>
+        </fieldset>
+        <p class="dialogo-nota">Por enquanto o HandChord está disponível só em português.</p>
+      </div>
+
+      <footer class="dialogo-rodape">
+        <button type="button" class="btn btn-primary btn-sm" data-fechar>Concluir</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Pop-up de Configurações -->
+  <dialog id="dialogo-config" class="dialogo dialogo-largo" aria-labelledby="config-titulo">
+    <div class="dialogo-caixa">
+      <header class="dialogo-topo">
+        <h2 id="config-titulo">Configurações</h2>
+        <button type="button" class="dialogo-fechar" data-fechar aria-label="Fechar"><span aria-hidden="true">×</span></button>
+      </header>
+
+      <div class="abas" role="tablist" aria-label="Seções das configurações">
+        <button type="button" role="tab" class="aba" id="aba-geral" aria-controls="painel-geral" aria-selected="true">Geral</button>
+        <button type="button" role="tab" class="aba" id="aba-conta" aria-controls="painel-conta" aria-selected="false" tabindex="-1">Conta</button>
+      </div>
+
+      <div class="dialogo-corpo">
+        <!-- GERAL -->
+        <div role="tabpanel" id="painel-geral" aria-labelledby="aba-geral" tabindex="0">
+          <fieldset class="config-grupo">
+            <legend class="config-titulo">Tema</legend>
+            <div class="opcoes opcoes-linha">
+              <label class="opcao">
+                <input type="radio" name="tema" value="escuro">
+                <span class="opcao-texto">Escuro</span>
+              </label>
+              <label class="opcao">
+                <input type="radio" name="tema" value="claro">
+                <span class="opcao-texto">Claro</span>
+              </label>
+            </div>
+            <p class="config-ajuda">Muda as cores de todas as páginas do HandChord.</p>
+          </fieldset>
+
+          <fieldset class="config-grupo">
+            <legend class="config-titulo">Animações</legend>
+            <div class="opcoes">
+              <label class="opcao">
+                <input type="radio" name="movimento" value="completo">
+                <span class="opcao-texto">Com movimento <small>Transições e efeitos completos.</small></span>
+              </label>
+              <label class="opcao">
+                <input type="radio" name="movimento" value="reduzido">
+                <span class="opcao-texto">Movimento reduzido <small>Só mudanças suaves de cor, sem deslizes.</small></span>
+              </label>
+              <label class="opcao">
+                <input type="radio" name="movimento" value="nenhum">
+                <span class="opcao-texto">Sem movimento <small>Nenhuma animação.</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="config-grupo">
+            <h3 class="config-titulo">Notificações</h3>
+            <label class="chave">
+              <input type="checkbox" role="switch" id="notificacoes" class="chave-input" aria-describedby="notificacoes-msg">
+              <span class="chave-trilho" aria-hidden="true"></span>
+              <span class="chave-texto">Receber notificações</span>
+            </label>
+            <p id="notificacoes-msg" class="config-ajuda" role="status">Avisos do HandChord neste navegador.</p>
+          </div>
+        </div>
+
+        <!-- CONTA -->
+        <div role="tabpanel" id="painel-conta" aria-labelledby="aba-conta" tabindex="0" hidden>
+          <p id="conta-aviso" class="area-aviso" role="status" hidden></p>
+
+          <div id="conta-conteudo">
+            <section class="config-grupo" aria-labelledby="conta-perfil-titulo">
+              <h3 id="conta-perfil-titulo" class="config-titulo">Perfil</h3>
+
+              <div class="foto-linha">
+                <span id="foto-previa" class="perfil-avatar foto-previa" aria-hidden="true">?</span>
+                <div class="foto-acoes">
+                  <input type="file" id="foto-arquivo" class="sr-only foto-entrada" accept="image/png,image/jpeg,image/webp">
+                  <label for="foto-arquivo" class="btn btn-outline btn-sm">Escolher foto</label>
+                  <button type="button" class="btn btn-outline btn-sm" id="foto-remover">Remover foto</button>
+                </div>
+              </div>
+              <p class="config-ajuda">Foto de perfil em PNG, JPEG ou WebP, até 5 MB. Ela é ajustada para um quadrado.</p>
+              <p id="foto-msg" class="dialogo-msg" role="status"></p>
+
+              <form id="form-nome" class="config-nome">
+                <div class="form-group">
+                  <label for="conta-nome">Nome completo</label>
+                  <input type="text" id="conta-nome" name="nome" autocomplete="name" required minlength="2" maxlength="80">
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Salvar nome</button>
+              </form>
+              <p id="nome-msg" class="dialogo-msg" role="status"></p>
+            </section>
+
+            <section class="config-grupo" aria-labelledby="conta-conta-titulo">
+              <h3 id="conta-conta-titulo" class="config-titulo">Conta</h3>
+
+              <div class="id-linha">
+                <div class="form-group">
+                  <label for="conta-id">ID</label>
+                  <input type="text" id="conta-id" readonly>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="id-copiar">Copiar</button>
+              </div>
+              <p id="id-msg" class="dialogo-msg" role="status"></p>
+
+              <div class="zona-perigo">
+                <p class="zona-perigo-titulo">Apagar sua conta</p>
+                <p>Remove seu cadastro e todas as suas performances deste navegador. Não dá para desfazer.</p>
+                <button type="button" class="btn btn-danger btn-sm" id="apagar-abrir">Apagar sua conta</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Pop-up para confirmar exclusão da conta -->
+  <dialog id="dialogo-apagar" class="dialogo" aria-labelledby="apagar-titulo">
+    <div class="dialogo-caixa">
+      <header class="dialogo-topo">
+        <h2 id="apagar-titulo">Apagar sua conta</h2>
+        <button type="button" class="dialogo-fechar" data-fechar aria-label="Fechar"><span aria-hidden="true">×</span></button>
+      </header>
+
+      <form id="form-apagar" class="dialogo-form">
+        <div class="dialogo-corpo">
+          <p>Isso apaga seu cadastro e todas as suas performances. Não dá para desfazer.</p>
+          <div class="form-group">
+            <label for="apagar-senha">Digite sua senha para confirmar</label>
+            <input type="password" id="apagar-senha" autocomplete="current-password" required>
+          </div>
+          <p id="apagar-msg" class="dialogo-msg erro" role="alert"></p>
+        </div>
+        <footer class="dialogo-rodape">
+          <button type="button" class="btn btn-outline btn-sm" data-fechar>Cancelar</button>
+          <button type="submit" class="btn btn-danger btn-sm">Apagar definitivamente</button>
+        </footer>
+      </form>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 HandChord — S.D.G.</p>
+      <nav aria-label="Links do rodapé">
+        <ul>
+          <li><a href="https://github.com/luizr-lima/handchord" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (abre em nova aba)</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
