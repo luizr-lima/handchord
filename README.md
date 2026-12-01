@@ -67,12 +67,13 @@ Abra a pasta no VS Code e clique em **Go Live** (extensão *Live Server*). Assim
 ---
 
 ## Integrantes
+Gustavo Henrique Lima | [`@gustavohenriquelima-code`](#https://github.com/gustavohenriquelima-code)
 
 Luiz Ricardo Lima |[`@luizr-lima`](#https://github.com/luizr-lima)
 
-Marco Antonio Teodoro da Silva | [`@usuario`](#https://github.com/)
+Marco Antonio Teodoro da Silva | [`@marcosilvat`](#https://github.com/marcosilvat)
 
-Vinicius Fernandes | [`@usuario`](#https://github.com/)
+Vinicius Fernandes | [`@vf2360380-creator`](#https://github.com/vf2360380-creator)
 
 ---
 
